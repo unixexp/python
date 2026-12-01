@@ -2,11 +2,7 @@ import numpy as np
 import sys
 
 def generate_lr4_linear_phase(fs, fc, num_taps):
-    taps = 128
-    try:
-        taps = sys.argv[1]
-    except IndexError:
-        pass
+    taps = num_taps
 
     # Используем высокую сетку БПФ для точного построения кривой
     n_fft = 16384
@@ -49,7 +45,7 @@ try:
 except IndexError:
     pass
 
-lpf, hpf = generate_lr4_linear_phase(fs=44100, fc=3000, num_taps=taps)
+lpf, hpf = generate_lr4_linear_phase(fs=44100, fc=2600, num_taps=taps)
 
 print("const float fir_lpf[{}] = {{".format(taps))
 print(", ".join(f"{x:.8f}f" for x in lpf))
