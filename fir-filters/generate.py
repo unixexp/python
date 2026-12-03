@@ -45,7 +45,7 @@ try:
 except IndexError:
     pass
 
-lpf, hpf = generate_lr4_linear_phase(fs=44100, fc=2600, num_taps=taps)
+lpf, hpf = generate_lr4_linear_phase(fs=44100, fc=3000, num_taps=taps)
 
 print("const float fir_lpf[{}] = {{".format(taps))
 print(", ".join(f"{x:.8f}f" for x in lpf))
